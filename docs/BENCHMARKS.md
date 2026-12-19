@@ -1,0 +1,5 @@
+# Validation record
+
+December 19, 2026 — local rapid-commercial upgrade. Core smoke checks: **16/16**. Extended live checks: **17/19 (89.5%)**. Passed: production workspace, RAG status, origin guard, conversation listing, automatic local conversation, external consent, temporary document ingestion, scoped cited retrieval, scoped streaming deterministic budget, whole-document route, temporary dataset ingestion, deterministic analytics, speech synthesis, speech transcription, Gemini live generation and two fixture cleanups. Failed: standard and deep research synthesis; both returned evidence-only with Gemini.
+
+These are functional smoke checks, not accuracy, throughput, security or reliability benchmarks. No latency guarantees or minimum hardware claims are established. Release acceptance must additionally cover browser interaction, fresh installation, recovery, research quality, resource use and security regressions. Record the release commit, environment, test inputs, elapsed times and raw outputs when retesting.

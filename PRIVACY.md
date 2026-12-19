@@ -1,0 +1,5 @@
+# Privacy disclosure — draft for approval
+
+Local workflows process documents, queries, embeddings, conversations and speech on the user's machine. Local records may include source excerpts and metadata. External modes send the current query to relevant search or cloud providers and may send retrieved public evidence to Gemini. Private libraries and historical conversations are not automatically transmitted by these modes; manually pasted confidential text can still leave the machine. External providers have their own policies and retention practices.
+
+Local deletion and backup behavior must be validated for the final release; deleting an indexed document may not remove saved conversation excerpts or backups. Users should protect local credentials and storage. HR-Presents must confirm telemetry, support-data handling, retention, controller identity, contact details and applicable rights before publishing a final privacy notice. This draft does not assert that no telemetry exists or that legal compliance has been established.
