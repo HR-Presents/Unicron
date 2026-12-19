@@ -1,130 +1,358 @@
-<div align="center">
-
 # U N I C R O N
 
-### Your knowledge. Your intelligence. Your control.
+### Intelligence built around your world.
 
-**A private-first AI workspace for people who work with information.**
+**Private Knowledge. Autonomous Research. Hybrid Intelligence.**
 
-Read documents. Investigate questions. Analyze data. Think through complex problems.
-All from one workspace, with the choice of local or cloud intelligence.
-
-[Explore the product](#one-workspace-more-possibilities) · [Commercial inquiries](https://github.com/HR-Presents) · [Documentation](#explore-unicron)
-
-*Commercial preview · Developed by HR-Presents*
-
-</div>
+Developed by **[HR-Presents](https://github.com/HR-Presents)**
 
 ---
 
-## Intelligence on your terms
+## Beyond the conventional AI assistant.
 
-Your information is valuable. Working with it should not mean automatically handing your entire document library to an external AI service.
+Most AI assistants are built around conversations.
 
-UNICRON is designed around a different approach: keep private knowledge workflows local, bring in external intelligence when you authorize it, and make the evidence behind retrieved answers available for inspection.
+UNICRON is built around knowledge.
 
-Whether you are reviewing a report, exploring a dataset or investigating a difficult question, UNICRON brings the tools together so you can spend less time switching applications and more time working with information.
+A professional intelligence workspace that brings together private document intelligence, autonomous research, deterministic data analysis and conversational AI within a unified environment.
 
-## One workspace. More possibilities.
+Your documents become searchable knowledge. Your datasets become actionable insights. Your questions become structured investigations.
 
-### 01 / Make your documents useful
+All while giving you control over how and where your intelligence is processed.
 
-Turn a collection of reports, manuals, notes and spreadsheets into a searchable knowledge library. Ask questions in natural language, summarize selected documents and inspect the passages used to support answers.
-
-**From files to usable knowledge.**
-
-### 02 / Research beyond a single answer
-
-Explore public information through web research or multi-query investigations. Review retrieved sources and supporting passages instead of relying solely on a generated summary.
-
-**From questions to evidence.**
-
-### 03 / Understand your numbers
-
-Explore supported CSV, Excel and JSON datasets. UNICRON calculates supported statistics programmatically, keeping computed results distinct from AI-generated commentary.
-
-**From raw data to measurable insight.**
-
-### 04 / Work with AI naturally
-
-Ask questions, develop ideas and work through technical problems using local AI. Use voice transcription and speech synthesis when typing is inconvenient, or authorize optional cloud intelligence for a different model capability.
-
-**From conversation to productive work.**
-
-### 05 / Pick up where you left off
-
-Return to stored conversations and indexed documents in a persistent workspace. Keep related work together rather than starting every interaction from an empty chat.
-
-**From isolated chats to ongoing knowledge work.**
+**One workspace. Multiple intelligence engines. Your choice of local or cloud processing.**
 
 ---
 
-## Choose how your intelligence works
+## Intelligence without unnecessary exposure
 
-| Mode | What you can do |
-| :--- | :--- |
-| **Auto** | Let UNICRON route requests between supported local workflows. |
-| **Local** | Converse and explore ideas using locally hosted AI. |
-| **Knowledge** | Ask questions about your selected private documents. |
-| **Cloud** | Authorize Gemini-assisted generation. |
-| **Research** | Discover public information and inspect retrieved evidence. |
-| **Deep Research** | Explore a topic through multiple planned searches. |
+Your information should not have to leave your environment every time you need an intelligent answer.
 
-External modes require explicit consent. Your current query and relevant public evidence may be transmitted to external services; your private document library and conversation history are not automatically attached to those requests.
+UNICRON is designed around a private-first architecture that separates local knowledge processing from optional external intelligence.
 
-## Built for the way you work
+- Process private documents locally.
+- Run intelligence on your own hardware.
+- Investigate public information through dedicated research engines.
+- Access cloud intelligence when explicitly authorized.
+- Maintain persistent conversations and knowledge collections.
+- Inspect the evidence behind document-grounded responses.
 
-| For | Use UNICRON to |
-| :--- | :--- |
-| **Businesses and consultants** | Review internal reports, explore operational data and prepare research. |
-| **Researchers and analysts** | Investigate public information, compare documents and examine supporting sources. |
-| **Engineers and developers** | Search technical documentation and work through technical questions. |
-| **Independent professionals** | Organize knowledge, explore ideas and continue work across sessions. |
+External intelligence is a choice, not a mandatory dependency for private knowledge workflows.
 
-## Why UNICRON?
+---
 
-**Private-first by design.** Supported local workflows run on your own provisioned environment rather than requiring cloud generation for every question.
+## Meet your intelligence engines
 
-**Evidence you can inspect.** Retrieved document passages and public sources are available alongside supported evidence-based responses. Citations help you review an answer; they do not guarantee its accuracy.
+### 01 — Private Knowledge Intelligence
 
-**Numbers calculated, not guessed.** Supported dataset statistics are produced by computation rather than generated as prose.
+**Transform information into accessible intelligence.**
 
-**Choice without automatic cloud sharing.** External intelligence is available when explicitly authorized, not silently enabled for private knowledge requests.
+Bring your documents into a unified knowledge environment and interact with them through natural language.
 
-## Your workspace, your environment
+Ask questions, explore information, compare documents and retrieve relevant supporting evidence without manually searching through individual files.
 
-The commercial preview has been exercised on Windows 11 with WSL 2 Ubuntu, 32 GB RAM and an NVIDIA RTX 5070 Laptop GPU with 8 GB VRAM. This is a reference configuration, not a published minimum requirement.
+Designed for:
 
-UNICRON is currently in commercial pre-release development. The upgraded local build passed 16/16 core smoke checks and 17/19 extended checks. Research and deep research can return evidence-only results when generated synthesis fails validation. The upgraded application source has not yet been synchronized with this documentation branch, and a clean-machine customer installer is not yet validated.
+- Technical documentation
+- Business reports
+- Research publications
+- Operational manuals
+- Internal knowledge collections
+- Educational materials
 
-[View validation record](docs/BENCHMARKS.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md)
+Supported document formats include PDF, DOCX, TXT, Markdown, CSV, XLSX, JSON and log files.
+
+### 02 — Autonomous Research Intelligence
+
+**Move beyond a single search.**
+
+UNICRON investigates public information through dedicated discovery, retrieval and evidence-processing workflows.
+
+Rather than relying exclusively on model-generated knowledge, the research engine discovers relevant sources, retrieves accessible content and organizes supporting evidence.
+
+Explore unfamiliar subjects, investigate technical questions and examine information from multiple sources.
+
+### 03 — Deep Research Intelligence
+
+**Investigate questions that require more than a quick answer.**
+
+Complex questions often require multiple lines of investigation.
+
+UNICRON's deep research engine decomposes questions into focused search queries, discovers relevant sources and builds a structured evidence collection.
+
+Designed for:
+
+- Technology research
+- Comparative investigations
+- Industry exploration
+- Academic research assistance
+- Technical decision support
+- Multi-source information discovery
+
+When a synthesized answer cannot satisfy validation requirements, UNICRON can return retrieved evidence instead of presenting an unsupported conclusion.
+
+### 04 — Data Intelligence
+
+**Your data. Explained.**
+
+Interact with structured datasets using natural language.
+
+UNICRON combines conversational intelligence with programmatic statistical computation, allowing numerical results to be calculated rather than simply generated by a language model.
+
+Explore:
+
+- Dataset summaries
+- Numerical distributions
+- Missing values
+- Descriptive statistics
+- Data quality indicators
+- Structured analytical results
+
+Supported dataset formats include CSV, XLSX and JSON.
+
+### 05 — Hybrid Intelligence
+
+**Choose the intelligence that fits the task.**
+
+Not every question requires cloud processing. Not every complex task is best handled by a compact local model.
+
+UNICRON combines local inference with optional Gemini-powered cloud intelligence, giving users control over the processing approach.
+
+Use local intelligence for private workflows and everyday assistance. Authorize external intelligence when additional model capabilities are required.
+
+Private knowledge collections are not automatically attached to external intelligence requests.
+
+### 06 — Conversational Voice Intelligence
+
+**Intelligence that listens and responds.**
+
+Interact with UNICRON through natural conversation using local speech recognition and speech synthesis.
+
+Move between written questions and spoken interactions within the same workspace.
+
+Designed to make professional intelligence workflows more accessible and natural.
+
+---
+
+## Six ways to work. One intelligent environment.
+
+| Intelligence mode | Purpose |
+|---|---|
+| **Automatic** | Route requests between supported local workflows |
+| **Local** | Conversational intelligence on your hardware |
+| **Knowledge** | Private document retrieval and evidence-grounded answers |
+| **Cloud** | Explicitly authorized external model intelligence |
+| **Research** | Public information discovery and evidence retrieval |
+| **Deep Research** | Structured, multi-query investigations |
+
+Choose the intelligence mode appropriate to your task without switching between separate applications.
+
+---
+
+## Built for people who work with knowledge
+
+### Businesses and professionals
+
+Explore internal documentation, review operational information, examine datasets and retrieve relevant knowledge from business materials.
+
+### Researchers and analysts
+
+Investigate complex subjects, discover public evidence, compare information and organize research findings.
+
+### Developers and engineers
+
+Explore technical manuals, analyze documentation, investigate technologies and interact with structured technical information.
+
+### Students and independent learners
+
+Study learning materials, investigate unfamiliar concepts and explore documents through interactive conversations.
+
+### Privacy-conscious users
+
+Maintain local knowledge collections and use local inference without automatically transferring private documents to cloud providers.
+
+---
+
+## What makes UNICRON different?
+
+| Capability | UNICRON's approach |
+|---|---|
+| Private knowledge | Local document ingestion and retrieval |
+| Intelligence processing | Local inference with optional cloud access |
+| Research | Public source discovery and evidence retrieval |
+| Numerical analysis | Programmatic statistical computation |
+| Transparency | Inspect supporting evidence and response limitations |
+| Interaction | Integrated text and voice workflows |
+| Persistence | Stored conversations and knowledge collections |
+| External processing | Explicit authorization for external intelligence modes |
+
+UNICRON brings these capabilities together within a single workspace, reducing the need to move between disconnected AI, research and document-analysis tools.
+
+---
+
+## Designed around control
+
+Privacy is an architectural decision, not simply a marketing statement.
+
+UNICRON separates private knowledge workflows from external intelligence requests.
+
+**Local intelligence**
+
+Supported private document processing, local inference, speech recognition and speech synthesis can operate within the configured local environment.
+
+**External intelligence**
+
+Cloud and web research workflows require explicit authorization. External services may receive the current query and relevant public research evidence.
+
+**Evidence transparency**
+
+Document and research workflows provide supporting source information where available, allowing users to inspect the material behind responses.
+
+**Persistent knowledge**
+
+Maintain document collections and return to stored conversations across sessions.
+
+Local processing reduces unnecessary external data exposure, but does not eliminate every security or privacy risk.
+
+---
+
+## Intelligence architecture
+
+UNICRON integrates specialized intelligence engines through a unified application architecture.
+
+```mermaid
+flowchart TD
+    U["UNICRON Workspace"] --> R["Intelligence Router"]
+
+    R --> L["Local Intelligence"]
+    R --> K["Private Knowledge"]
+    R --> D["Data Intelligence"]
+    R --> E{"External Authorization"}
+
+    E --> C["Cloud Intelligence"]
+    E --> W["Web Research"]
+    E --> X["Deep Research"]
+
+    L --> O["Unified Response"]
+    K --> O
+    D --> O
+    C --> O
+    W --> O
+    X --> O
+
+    O --> V["Text and Voice"]
+    O --> P["Persistent Workspace"]
+```
+
+Each intelligence workflow is designed around its specific purpose, combining model inference, retrieval, computation and evidence processing where appropriate.
+
+---
+
+## Engineered for professional intelligence
+
+UNICRON combines modern artificial intelligence technologies with dedicated knowledge and analytical infrastructure.
+
+| Intelligence layer | Technology |
+|---|---|
+| Local inference | vLLM and Qwen |
+| Cloud intelligence | Google Gemini |
+| Semantic intelligence | BGE-M3 |
+| Knowledge storage | Qdrant |
+| Data computation | Pandas and NumPy |
+| Speech recognition | Faster-Whisper |
+| Speech synthesis | Kokoro |
+| Application services | FastAPI |
+| Workspace | React |
+| Persistent conversations | SQLite |
+
+The architecture is designed to support local knowledge processing alongside explicitly authorized external intelligence.
+
+Detailed implementation information is available in the technical documentation.
+
+---
+
+## Deployment environment
+
+UNICRON's current reference deployment uses a locally hosted environment with GPU-accelerated inference.
+
+| Component | Tested reference configuration |
+|---|---|
+| Operating system | Windows 11 with WSL 2 |
+| Linux environment | Ubuntu |
+| Processor | AMD Ryzen AI 9 HX 370 |
+| Graphics | NVIDIA GeForce RTX 5070 Laptop GPU |
+| GPU memory | 8 GB |
+| System memory | 32 GB |
+| Intelligence deployment | Local with optional cloud integration |
+
+This configuration represents a tested development environment rather than an established minimum hardware requirement.
+
+---
+
+## Engineering transparency
+
+UNICRON is currently in commercial pre-release development.
+
+The December 19, 2026 local upgrade recorded:
+
+| Validation | Result |
+|---|---|
+| Core functional smoke checks | 16/16 passed |
+| Extended smoke checks | 17/19 passed |
+
+Core checks covered private document ingestion, cited retrieval, deterministic analytics, conversation persistence, external consent enforcement and local voice processing.
+
+Web and deep research synthesis require further refinement. Clean-machine installation, final security review and commercial release acceptance remain outstanding.
+
+These results describe the tested local upgrade and do not establish that every capability is present in the current remote repository version.
+
+For detailed validation and known limitations, refer to the engineering documentation.
 
 ---
 
 ## Explore UNICRON
 
-| Product resources | Technical resources |
-| :--- | :--- |
-| [User guide](docs/USER_GUIDE.md) | [Architecture](docs/ARCHITECTURE.md) |
-| [Quick start](docs/QUICKSTART.md) | [Technical overview](docs/TECHNICAL_OVERVIEW.md) |
-| [Installation](docs/INSTALLATION.md) | [API reference](docs/API_REFERENCE.md) |
-| [Troubleshooting](docs/TROUBLESHOOTING.md) | [Configuration](docs/CONFIGURATION.md) |
-| [Privacy disclosure — draft](PRIVACY.md) | [Security](SECURITY.md) |
-
-## Interested in UNICRON?
-
-UNICRON is being developed for professionals and organizations seeking more control over their AI workflows.
-
-For commercial inquiries, contact [HR-Presents](https://github.com/HR-Presents). Pricing, licensing, supported deployment configurations and customer support terms are pending finalization. This preview is not an offer of an installation-ready commercial release.
-
-<div align="center">
+| Resource | Description |
+|---|---|
+| [Quick Start](docs/QUICKSTART.md) | Introduction to the workspace |
+| [User Guide](docs/USER_GUIDE.md) | Intelligence modes and workflows |
+| [Installation](docs/INSTALLATION.md) | Deployment information |
+| [Architecture](docs/ARCHITECTURE.md) | System architecture |
+| [Technical Overview](docs/TECHNICAL_OVERVIEW.md) | Detailed engineering information |
+| [API Reference](docs/API_REFERENCE.md) | Application interfaces |
+| [Configuration](docs/CONFIGURATION.md) | Environment configuration |
+| [Validation](docs/BENCHMARKS.md) | Engineering validation records |
+| [Known Limitations](docs/KNOWN_LIMITATIONS.md) | Current product boundaries |
+| [Privacy](PRIVACY.md) | Draft privacy disclosure |
+| [Security](SECURITY.md) | Security information |
+| [Support](SUPPORT.md) | Preliminary support information |
 
 ---
 
-**UNICRON**
+## Commercial inquiries
 
-*Intelligence built around your knowledge.*
+UNICRON is being developed as a professional intelligence product for individuals, independent professionals and organizations seeking greater control over their AI workflows.
 
-Developed by [HR-Presents](https://github.com/HR-Presents)
+For product inquiries, potential commercial deployments, demonstrations and partnership discussions, connect with HR-Presents.
 
-</div>
+**[Contact HR-Presents](https://github.com/HR-Presents)**
+
+Commercial availability, pricing, licensing and customer support terms are subject to final release approval.
+
+---
+
+## Developed by HR-Presents
+
+HR-Presents develops intelligent software systems focused on artificial intelligence, automation, knowledge engineering and practical technology solutions.
+
+UNICRON represents our approach to building intelligence that is useful, transparent and centered around the user's environment.
+
+---
+
+# U N I C R O N
+
+**Your knowledge. Your intelligence. Your control.**
+
+Private by design. Intelligent by purpose.
+
+Developed by [HR-Presents](https://github.com/HR-Presents).
