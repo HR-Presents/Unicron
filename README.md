@@ -2,281 +2,129 @@
 
 # U N I C R O N
 
-### Your intelligence. Your knowledge. Your control.
+### Your knowledge. Your intelligence. Your control.
 
-**A private-first hybrid AI workspace for knowledge, research and analysis.**
+**A private-first AI workspace for people who work with information.**
 
-Local inference · Private documents · Deterministic analytics · External research · Voice
+Read documents. Investigate questions. Analyze data. Think through complex problems.
+All from one workspace, with the choice of local or cloud intelligence.
 
-![Status](https://img.shields.io/badge/Release-Preview-333333?style=flat-square)
-![Python](https://img.shields.io/badge/Python-Backend-222222?style=flat-square&logo=python&logoColor=white)
-![React](https://img.shields.io/badge/React-Workspace-222222?style=flat-square&logo=react&logoColor=white)
-![vLLM](https://img.shields.io/badge/vLLM-Inference-222222?style=flat-square)
-![Qdrant](https://img.shields.io/badge/Qdrant-Retrieval-222222?style=flat-square)
+[Explore the product](#one-workspace-more-possibilities) · [Commercial inquiries](https://github.com/HR-Presents) · [Documentation](#explore-unicron)
 
-[Capabilities](#capabilities) · [Architecture](#system-architecture) · [Validation](#engineering-validation) · [Documentation](#documentation)
-
-Developed by [HR-Presents](https://github.com/HR-Presents)
+*Commercial preview · Developed by HR-Presents*
 
 </div>
 
 ---
 
-> **Release preview:** This README describes the commercial development build tested locally on December 19, 2026. The corresponding application source has not yet been synchronized with this documentation branch. It is not an installation-ready commercial release.
+## Intelligence on your terms
 
-## Intelligence without a single execution boundary
+Your information is valuable. Working with it should not mean automatically handing your entire document library to an external AI service.
 
-UNICRON brings local language models, private knowledge retrieval, programmatic data analysis and optional external intelligence into one persistent workspace. It is designed for technical professionals and knowledge workers who need to examine evidence, work with documents and control when external processing is used.
+UNICRON is designed around a different approach: keep private knowledge workflows local, bring in external intelligence when you authorize it, and make the evidence behind retrieved answers available for inspection.
 
-Instead of sending every task to a single language model, UNICRON separates retrieval, computation, generation and external research into distinct workflows. Users can inspect source passages, distinguish calculated statistics from generated commentary and authorize external requests individually.
+Whether you are reviewing a report, exploring a dataset or investigating a difficult question, UNICRON brings the tools together so you can spend less time switching applications and more time working with information.
 
-| Design principle | Practical benefit |
-|---|---|
-| Local-first execution | Use provisioned local intelligence without a cloud generation request. |
-| Evidence visibility | Inspect retrieved document passages and public web sources. |
-| Deterministic computation | Calculate supported dataset statistics programmatically. |
-| Explicit external consent | Decide when a question may leave the local environment. |
-| Persistent workspace | Return to stored conversations and continue knowledge work. |
+## One workspace. More possibilities.
 
-## Intelligence modes
+### 01 / Make your documents useful
 
-| Mode | Purpose | Processing boundary |
-|---|---|---|
-| **Auto** | Route requests to appropriate local workflows | Local by default |
-| **Local** | General conversation, explanations and reasoning | Local inference |
-| **Knowledge** | Retrieve and analyze selected private documents | Local retrieval and inference |
-| **Cloud** | General Gemini-assisted generation | Explicit external consent |
-| **Research** | Discover public sources and retrieve evidence | External discovery; local or cloud synthesis |
-| **Deep Research** | Plan multiple searches and aggregate evidence | External discovery; local or cloud synthesis |
+Turn a collection of reports, manuals, notes and spreadsheets into a searchable knowledge library. Ask questions in natural language, summarize selected documents and inspect the passages used to support answers.
 
-External requests do not automatically include private document selections or conversation history. The current question and applicable public evidence may be transmitted externally. Users must avoid including confidential material in external queries unless authorized.
+**From files to usable knowledge.**
 
-## Capabilities
+### 02 / Research beyond a single answer
 
-### 01 — Private knowledge intelligence
+Explore public information through web research or multi-query investigations. Review retrieved sources and supporting passages instead of relying solely on a generated summary.
 
-Build a searchable local library from supported documents. UNICRON extracts text, creates embeddings, retrieves relevant passages and uses selected evidence to construct answers with citations.
+**From questions to evidence.**
 
-- Supported formats: PDF, DOCX, TXT, Markdown, LOG, CSV, XLSX and JSON.
-- Semantic retrieval with BGE-M3 embeddings and Qdrant vector storage.
-- Hybrid retrieval and evidence ranking.
-- Document-scoped questions and source passage inspection.
-- Persistent document indexing and duplicate detection.
+### 03 / Understand your numbers
 
-```mermaid
-flowchart LR
-    A[Documents] --> B[Extraction and chunking]
-    B --> C[BGE-M3 embeddings]
-    C --> D[(Qdrant)]
-    E[Question] --> F[Hybrid retrieval]
-    D --> F
-    F --> G[Selected evidence]
-    G --> H[Local generation]
-    H --> I[Validation and citations]
-```
+Explore supported CSV, Excel and JSON datasets. UNICRON calculates supported statistics programmatically, keeping computed results distinct from AI-generated commentary.
 
-### 02 — Document intelligence
+**From raw data to measurable insight.**
 
-Review reports, summarize selected material and compare documents using retrieved evidence. Document synthesis is bounded by processing limits; it is not a guarantee that every page or claim has been examined. Scanned PDFs may require external OCR preparation.
+### 04 / Work with AI naturally
 
-### 03 — Deterministic data intelligence
+Ask questions, develop ideas and work through technical problems using local AI. Use voice transcription and speech synthesis when typing is inconvenient, or authorize optional cloud intelligence for a different model capability.
 
-Analyze structured CSV, XLSX and JSON datasets through programmatic computation rather than relying on a language model to invent numerical results.
+**From conversation to productive work.**
 
-| Analysis | Example |
-|---|---|
-| Dataset profiling | Rows, columns and inferred types |
-| Data quality | Missing values and duplicate records |
-| Descriptive statistics | Counts, totals and distributions where supported |
-| Numerical relationships | Supported correlation calculations |
-| Interpretation | Generated commentary separated from calculated results |
+### 05 / Pick up where you left off
 
-Confirm units, data types and assumptions before using results in decisions. Unsupported or malformed datasets may require preprocessing.
+Return to stored conversations and indexed documents in a persistent workspace. Keep related work together rather than starting every interaction from an empty chat.
 
-### 04 — Web and deep research
-
-Research workflows discover public sources, retrieve accessible webpages, rank passages and attempt evidence-grounded synthesis. Deep Research adds multi-query planning and parallel discovery within configured limits.
-
-```mermaid
-flowchart TD
-    A[Research question] --> B{External consent}
-    B -->|Denied| X[Request rejected]
-    B -->|Granted| C[Query planning]
-    C --> D[Search discovery]
-    D --> E[URL deduplication]
-    E --> F[Page retrieval and extraction]
-    F --> G[Passage ranking]
-    G --> H[Local or Gemini synthesis]
-    H --> I{Validation}
-    I -->|Accepted| J[Cited response]
-    I -->|Not accepted| K[Evidence-only fallback]
-```
-
-**Current release limitation:** The latest extended smoke test retrieved evidence but did not produce accepted synthesized answers for Research and Deep Research. Evidence-only results are explicitly distinguished from accepted synthesis. Search coverage, source accessibility and provider availability are limited; this is not unlimited internet research.
-
-### 05 — Local and hybrid inference
-
-The reference implementation uses Qwen3-1.7B served through vLLM, with optional Gemini generation for explicitly authorized external workflows. Local inference reduces reliance on external generation services but remains constrained by model quality, context capacity and available hardware.
-
-### 06 — Voice and persistent conversations
-
-Interact through text or recorded speech, inspect transcriptions and play synthesized responses. The local speech pipeline uses faster-whisper and Kokoro. Conversations are stored locally for later recovery.
-
-```mermaid
-flowchart LR
-    A[Microphone] --> B[Speech transcription]
-    B --> C[Intelligence router]
-    C --> D[Text response]
-    D --> E[Speech synthesis]
-    E --> F[Audio playback]
-    D --> G[(Conversation history)]
-```
-
-Browser microphone permissions and local speech assets are required. Full browser acceptance remains pending.
-
-## System architecture
-
-```mermaid
-flowchart TB
-    UI[React workspace] --> GW[Local application gateway]
-    GW --> API[FastAPI backend]
-    API --> R[Intelligence router]
-    API --> DB[(SQLite conversations)]
-    R --> L[vLLM / Qwen3]
-    R --> K[Knowledge retrieval]
-    R --> A[Pandas / NumPy analytics]
-    R --> C{External consent}
-    K --> Q[(Qdrant)]
-    K --> E[BGE-M3 embeddings]
-    C -->|Authorized| W[Web discovery and extraction]
-    C -->|Authorized| M[Gemini generation]
-    C -->|Denied| X[Reject external request]
-    L --> O[Response delivery]
-    K --> O
-    A --> O
-    W --> V[Research validation]
-    M --> O
-    V --> O
-    API --> S[Speech services]
-    S --> O
-```
-
-*Logical architecture of the local commercial development build. Components are grouped by responsibility; this is not a multi-tenant deployment diagram.*
-
-## Technology stack
-
-| Layer | Technology |
-|---|---|
-| Local inference | vLLM, Qwen3-1.7B |
-| Optional external generation | Google Gemini |
-| Embeddings | BAAI BGE-M3, Sentence Transformers |
-| Retrieval | Qdrant, dense retrieval, lexical ranking |
-| Research | DDGS, HTTP retrieval, trafilatura |
-| Data processing | Pandas, NumPy |
-| Speech | faster-whisper, Kokoro |
-| Backend | Python, FastAPI, Uvicorn |
-| Persistence | SQLite, local document and vector storage |
-| Workspace | React, Vite, Motion, Lucide |
-| Reference runtime | Ubuntu on WSL 2, NVIDIA GPU |
-
-Third-party components and model assets retain their respective licenses. Inclusion in this table does not establish commercial redistribution rights.
-
-## Privacy and security
-
-The commercial development build includes loopback-bound services, authenticated backend access, an application gateway with origin checks, explicit external consent, document validation and restricted web retrieval. These controls reduce specific risks but do not constitute a security certification.
-
-- Private retrieval is separated from external intelligence requests.
-- External modes reject private document selections.
-- Web retrieval applies URL, network destination and response-size restrictions.
-- Retrieved text is treated as untrusted input; evidence safeguards are not comprehensive prompt-injection protection.
-- Deleting documents may not remove excerpts already stored in conversations.
-
-Do not expose the local services directly to the internet. Multi-user isolation, independent penetration testing and a complete data-deletion review remain outstanding.
-
-See [Security](SECURITY.md) and [Privacy disclosure draft](PRIVACY.md).
-
-## Reference environment
-
-| Component | Tested configuration |
-|---|---|
-| Operating system | Windows 11 Pro with WSL 2 Ubuntu |
-| Processor | AMD Ryzen AI 9 HX 370 |
-| Memory | 32 GB RAM |
-| GPU | NVIDIA GeForce RTX 5070 Laptop GPU |
-| GPU memory | 8 GB VRAM |
-| Local model | Qwen3-1.7B |
-
-This is a reference development configuration, not a minimum hardware specification. Clean-machine installation, storage requirements and compatibility across other hardware have not yet been validated.
-
-## Getting started
-
-The documentation branch does not provide a complete commercial installer. Cloning the repository alone will not provision the upgraded runtime, models or dependencies.
-
-For an **existing, correctly provisioned commercial development installation**, the launcher supports:
-
-```bash
-./unicron start
-./unicron status
-./unicron open
-./unicron restart
-./unicron stop
-```
-
-The local workspace was served at `http://127.0.0.1:5176/commercial.html` in the tested environment. These commands are not guaranteed to work against the older remote application source.
-
-See [Installation](docs/INSTALLATION.md), [Quick start](docs/QUICKSTART.md) and [Configuration](docs/CONFIGURATION.md).
-
-## Engineering validation
-
-**Local commercial upgrade — December 19, 2026**
-
-| Test scope | Result |
-|---|---:|
-| Core live smoke checks | 16/16 passed |
-| Extended live checks, including external intelligence | 17/19 passed |
-| Gemini live generation | Passed |
-| Research synthesized answer | Not accepted; evidence-only fallback |
-| Deep Research synthesized answer | Not accepted; evidence-only fallback |
-
-Core checks covered workspace availability, service status, origin protection, conversations, local routing, external consent, temporary document ingestion, cited retrieval, streaming, whole-document routing, dataset ingestion, deterministic analytics, speech synthesis, transcription and fixture cleanup.
-
-These are smoke-test results from the local development environment, not independent certification, a performance benchmark across hardware or evidence that the remote branch contains the tested source.
-
-## Release readiness
-
-The next release gates are source synchronization, research synthesis improvement, full browser acceptance, clean installation and rollback testing, security review and commercial licensing approval. Product screenshots and a demonstration video will be added from the actual release workspace after visual acceptance.
-
-## Documentation
-
-| Resource | Description |
-|---|---|
-| [Quick start](docs/QUICKSTART.md) | First steps in a provisioned environment |
-| [Installation](docs/INSTALLATION.md) | Deployment requirements and boundaries |
-| [User guide](docs/USER_GUIDE.md) | Intelligence workflows and safe use |
-| [Architecture](docs/ARCHITECTURE.md) | System components and data flow |
-| [Technical overview](docs/TECHNICAL_OVERVIEW.md) | Preserved detailed engineering overview |
-| [API reference](docs/API_REFERENCE.md) | Provisional interface contract |
-| [Configuration](docs/CONFIGURATION.md) | Runtime settings |
-| [Troubleshooting](docs/TROUBLESHOOTING.md) | Operational guidance |
-| [Validation](docs/BENCHMARKS.md) | Development test record |
-| [Known limitations](docs/KNOWN_LIMITATIONS.md) | Current constraints |
-| [Roadmap](docs/ROADMAP.md) | Release priorities |
-| [Changelog](CHANGELOG.md) | Development changes |
-| [Support](SUPPORT.md) | Draft support policy |
-| [Third-party notices](THIRD_PARTY_NOTICES.md) | Preliminary licensing audit worksheet |
-
-## Commercial availability
-
-UNICRON is in pre-release development. Pricing, distribution, customer support terms and commercial licensing have not been finalized. No new license or redistribution permission is granted by this README. Applicable third-party licenses and any executed customer agreement govern their respective rights.
+**From isolated chats to ongoing knowledge work.**
 
 ---
 
+## Choose how your intelligence works
+
+| Mode | What you can do |
+| :--- | :--- |
+| **Auto** | Let UNICRON route requests between supported local workflows. |
+| **Local** | Converse and explore ideas using locally hosted AI. |
+| **Knowledge** | Ask questions about your selected private documents. |
+| **Cloud** | Authorize Gemini-assisted generation. |
+| **Research** | Discover public information and inspect retrieved evidence. |
+| **Deep Research** | Explore a topic through multiple planned searches. |
+
+External modes require explicit consent. Your current query and relevant public evidence may be transmitted to external services; your private document library and conversation history are not automatically attached to those requests.
+
+## Built for the way you work
+
+| For | Use UNICRON to |
+| :--- | :--- |
+| **Businesses and consultants** | Review internal reports, explore operational data and prepare research. |
+| **Researchers and analysts** | Investigate public information, compare documents and examine supporting sources. |
+| **Engineers and developers** | Search technical documentation and work through technical questions. |
+| **Independent professionals** | Organize knowledge, explore ideas and continue work across sessions. |
+
+## Why UNICRON?
+
+**Private-first by design.** Supported local workflows run on your own provisioned environment rather than requiring cloud generation for every question.
+
+**Evidence you can inspect.** Retrieved document passages and public sources are available alongside supported evidence-based responses. Citations help you review an answer; they do not guarantee its accuracy.
+
+**Numbers calculated, not guessed.** Supported dataset statistics are produced by computation rather than generated as prose.
+
+**Choice without automatic cloud sharing.** External intelligence is available when explicitly authorized, not silently enabled for private knowledge requests.
+
+## Your workspace, your environment
+
+The commercial preview has been exercised on Windows 11 with WSL 2 Ubuntu, 32 GB RAM and an NVIDIA RTX 5070 Laptop GPU with 8 GB VRAM. This is a reference configuration, not a published minimum requirement.
+
+UNICRON is currently in commercial pre-release development. The upgraded local build passed 16/16 core smoke checks and 17/19 extended checks. Research and deep research can return evidence-only results when generated synthesis fails validation. The upgraded application source has not yet been synchronized with this documentation branch, and a clean-machine customer installer is not yet validated.
+
+[View validation record](docs/BENCHMARKS.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md)
+
+---
+
+## Explore UNICRON
+
+| Product resources | Technical resources |
+| :--- | :--- |
+| [User guide](docs/USER_GUIDE.md) | [Architecture](docs/ARCHITECTURE.md) |
+| [Quick start](docs/QUICKSTART.md) | [Technical overview](docs/TECHNICAL_OVERVIEW.md) |
+| [Installation](docs/INSTALLATION.md) | [API reference](docs/API_REFERENCE.md) |
+| [Troubleshooting](docs/TROUBLESHOOTING.md) | [Configuration](docs/CONFIGURATION.md) |
+| [Privacy disclosure — draft](PRIVACY.md) | [Security](SECURITY.md) |
+
+## Interested in UNICRON?
+
+UNICRON is being developed for professionals and organizations seeking more control over their AI workflows.
+
+For commercial inquiries, contact [HR-Presents](https://github.com/HR-Presents). Pricing, licensing, supported deployment configurations and customer support terms are pending finalization. This preview is not an offer of an installation-ready commercial release.
+
 <div align="center">
 
-**U N I C R O N**
+---
 
-Your intelligence. Your knowledge. Your control.
+**UNICRON**
 
-[HR-Presents](https://github.com/HR-Presents) · [Repository](https://github.com/HR-Presents/Unicron)
+*Intelligence built around your knowledge.*
+
+Developed by [HR-Presents](https://github.com/HR-Presents)
 
 </div>
