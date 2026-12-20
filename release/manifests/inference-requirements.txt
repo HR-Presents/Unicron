@@ -38,14 +38,14 @@ fastapi-cloud-cli==0.29.2
 fastar==0.12.0
 fastsafetensors==0.5.0
 filelock==4.6.1
-flashinfer-cubin==0.7.6.post1
-flashinfer-jit-cache==0.7.6.post1+cu130
-flashinfer-jit-cache-sm100a==0.7.6.post1+cu130
-flashinfer-jit-cache-sm103a==0.7.6.post1+cu130
-flashinfer-jit-cache-sm120f==0.7.6.post1+cu130
-flashinfer-jit-cache-sm80==0.7.6.post1+cu130
-flashinfer-jit-cache-sm89==0.7.6.post1+cu130
-flashinfer-jit-cache-sm90a==0.7.6.post1+cu130
+flashinfer-cubin @ https://github.com/flashinfer-ai/flashinfer/releases/download/v0.7.6.post1/flashinfer_cubin-0.7.6.post1-py3-none-any.whl#sha256=7ff64fe6c98280d915f84e2b25b5f9320d51e7b1eccb14002bd9a2173413e72d
+flashinfer-jit-cache @ https://github.com/flashinfer-ai/flashinfer/releases/download/v0.7.6.post1/flashinfer_jit_cache-0.7.6.post1%2Bcu130-cp39-abi3-manylinux_2_28_x86_64.whl#sha256=85b8e689e0fb087bd36459b1ed293a7298b584b20620b01dac7b86188f7809fb
+flashinfer-jit-cache-sm100a @ https://github.com/flashinfer-ai/flashinfer/releases/download/v0.7.6.post1/flashinfer_jit_cache_sm100a-0.7.6.post1%2Bcu130-cp39-abi3-manylinux_2_28_x86_64.whl#sha256=93981b284040e79153ab92bd2921fe2a5be8767cb49923da258b3ae2167fa368
+flashinfer-jit-cache-sm103a @ https://github.com/flashinfer-ai/flashinfer/releases/download/v0.7.6.post1/flashinfer_jit_cache_sm103a-0.7.6.post1%2Bcu130-cp39-abi3-manylinux_2_28_x86_64.whl#sha256=232d2daafd71e4cd232291e878377732c4e75d7056d2fcb1fe0e39fb23839c87
+flashinfer-jit-cache-sm120f @ https://github.com/flashinfer-ai/flashinfer/releases/download/v0.7.6.post1/flashinfer_jit_cache_sm120f-0.7.6.post1%2Bcu130-cp39-abi3-manylinux_2_28_x86_64.whl#sha256=652f8fd8f08ac0b746af5d208b5327aff1f4d3a7c3dee7ef01bf745051bd8710
+flashinfer-jit-cache-sm80 @ https://github.com/flashinfer-ai/flashinfer/releases/download/v0.7.6.post1/flashinfer_jit_cache_sm80-0.7.6.post1%2Bcu130-cp39-abi3-manylinux_2_28_x86_64.whl#sha256=d9f909a7226fcb56353c97e224e6845e1c26ade9009225962b1aa11cc1ea39cd
+flashinfer-jit-cache-sm89 @ https://github.com/flashinfer-ai/flashinfer/releases/download/v0.7.6.post1/flashinfer_jit_cache_sm89-0.7.6.post1%2Bcu130-cp39-abi3-manylinux_2_28_x86_64.whl#sha256=cbfb3e0314f317312cbfaa10d3deea756f3e8953558bbb2ab50fc17dd7904add
+flashinfer-jit-cache-sm90a @ https://github.com/flashinfer-ai/flashinfer/releases/download/v0.7.6.post1/flashinfer_jit_cache_sm90a-0.7.6.post1%2Bcu130-cp39-abi3-manylinux_2_28_x86_64.whl#sha256=37e1ab6b0db53e4863c40a8b06f13434aba3bbb645c2b02b93230fc80fe5b4c0
 flashinfer-python==0.7.6.post1
 frozenlist==1.8.0
 fsspec==2026.9.0
