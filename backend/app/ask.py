@@ -10,7 +10,7 @@ from .evidence import connect, require_case
 router = APIRouter()
 
 class AskRequest(BaseModel):
-    question: str = Field(min_length=8, max_length=1200)
+    question: str = Field(min_length=8, max_length=4000)
     case_id: str = Field(min_length=3, max_length=100)
     limit: int = Field(default=5, ge=1, le=8)
 

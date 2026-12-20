@@ -1,0 +1,18 @@
+UNICRON Reference Runtime
+2026-12-20T11:27:13+04:00
+Linux x86_64
+Python 3.14.4
+Python 3.12.16
+v24.22.3
+11.19.1
+
+GPU reference:
+name, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 5070 Laptop GPU, 621.14, 8151 MiB
+
+Inference configuration:
+Model: cyankiwi/Qwen3.5-4B-AWQ-4bit
+Revision: d3e78b50c727b1f34802f440ca84b25781625352
+Context: 16384
+GPU memory utilization: 0.85
+Maximum concurrent sequences: 1

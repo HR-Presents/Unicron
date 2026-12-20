@@ -64,3 +64,11 @@ llama.cpp/
 *.unsafe_*
 *.patch
 **/src.pre-redesign-backup/
+
+# UNICRON runtime artifacts
+/.venv312/
+/frontend/dist-commercial/
+/frontend/.vite/
+**/.cache/
+*.safetensors
+*.gguf

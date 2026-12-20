@@ -20,7 +20,7 @@ class Excerpt(BaseModel):
     url: str | None = Field(default=None, max_length=2000)
 
 class BriefingRequest(BaseModel):
-    question: str = Field(min_length=4, max_length=400)
+    question: str = Field(min_length=4, max_length=4000)
     excerpts: list[Excerpt] = Field(min_length=1, max_length=6)
     role: Literal['triage', 'evidence', 'policy_gap', 'benchmark', 'continuity', 'synthesis'] = 'synthesis'
 

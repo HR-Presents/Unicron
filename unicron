@@ -1,0 +1,408 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+RUNTIME="$ROOT/data/runtime"
+LOGS="$ROOT/logs/universal"
+KEY="$HOME/.config/unicron/rag.key"
+
+MODEL_REPO="cyankiwi/Qwen3.5-4B-AWQ-4bit"
+MODEL_REVISION="d3e78b50c727b1f34802f440ca84b25781625352"
+
+resolve_model() {
+    if [[ -n "${UNICRON_MODEL_PATH:-}" ]]; then
+        MODEL_PATH="$UNICRON_MODEL_PATH"
+    else
+        MODEL_PATH="$("$ROOT/.venv312/bin/python" -c '
+from huggingface_hub.constants import HF_HUB_CACHE
+from pathlib import Path
+import sys
+
+repo, revision = sys.argv[1:3]
+
+path = (
+    Path(HF_HUB_CACHE)
+    / ("models--" + repo.replace("/", "--"))
+    / "snapshots"
+    / revision
+)
+
+if not path.is_dir():
+    raise SystemExit("Pinned model snapshot not found")
+
+if not (path / "config.json").is_file():
+    raise SystemExit("Model configuration missing")
+
+weights = list(path.glob("*.safetensors"))
+
+if not weights or any(
+    not p.is_file() or p.stat().st_size == 0
+    for p in weights
+):
+    raise SystemExit("Model weights missing or incomplete")
+
+print(path)
+' "$MODEL_REPO" "$MODEL_REVISION")" ||
+            fail "Pinned model unavailable. Run model provisioning first."
+    fi
+
+    [[ -d "$MODEL_PATH" ]] ||
+        fail "Model directory missing"
+
+    [[ -f "$MODEL_PATH/config.json" ]] ||
+        fail "Model configuration missing"
+
+    compgen -G "$MODEL_PATH/*.safetensors" >/dev/null ||
+        fail "Model weights missing"
+}
+
+
+mkdir -p "$RUNTIME" "$LOGS"
+
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export CIVITAS_LLM_BASE_URL="http://127.0.0.1:42516/v1"
+export CIVITAS_LLM_MODEL="unicron-qwen"
+
+MODEL_URL="http://127.0.0.1:42516/v1/models"
+BACKEND_URL="http://127.0.0.1:42517/api/rag/status"
+FRONTEND_URL="http://127.0.0.1:5176"
+APP_URL="$FRONTEND_URL/commercial.html"
+
+info() {
+    printf '[UNICRON] %s\n' "$*"
+}
+
+fail() {
+    printf '[ERROR] %s\n' "$*" >&2
+    exit 1
+}
+
+preflight() {
+    for file in \
+        "$ROOT/.venv/bin/python" \
+        "$ROOT/.venv312/bin/vllm" \
+        "$ROOT/frontend/node_modules/.bin/vite"
+    do
+        [[ -x "$file" ]] || fail "Missing executable: $file"
+    done
+
+    [[ -s "$KEY" ]] || fail "RAG API key missing"
+
+    resolve_model
+
+    export UNICRON_RAG_API_KEY="$(cat "$KEY")"
+
+    command -v curl >/dev/null || fail "curl missing"
+    command -v setsid >/dev/null || fail "setsid missing"
+    command -v flock >/dev/null || fail "flock missing"
+    command -v node >/dev/null || fail "node missing"
+    command -v ss >/dev/null || fail "ss missing"
+}
+
+port_busy() {
+    ss -H -ltn "sport = :$1" | grep -q .
+}
+
+identity() {
+    "$ROOT/.venv/bin/python" - "$1" <<'PY'
+import sys
+from pathlib import Path
+
+pid = int(sys.argv[1])
+try:
+    stat = Path(f"/proc/{pid}/stat").read_text()
+    fields = stat.rsplit(")", 1)[1].split()
+    if fields[0] == "Z":
+        raise SystemExit(1)
+    print(fields[19])
+except (OSError, IndexError):
+    raise SystemExit(1)
+PY
+}
+
+owned() {
+    local name="$1"
+    local pid stamp current
+
+    [[ -f "$RUNTIME/$name.pid" ]] || return 1
+
+    read -r pid stamp < "$RUNTIME/$name.pid" || return 1
+
+    [[ "$pid" =~ ^[0-9]+$ ]] || return 1
+
+    current="$(identity "$pid")" || return 1
+
+    [[ "$current" == "$stamp" ]]
+}
+
+healthy() {
+    case "$1" in
+        model)
+            curl -fsS --max-time 5 \
+                "$MODEL_URL" >/dev/null 2>&1
+            ;;
+        backend)
+            curl -fsS --max-time 10 \
+                -H "Authorization: Bearer $(cat "$KEY")" \
+                "$BACKEND_URL" >/dev/null 2>&1
+            ;;
+        frontend)
+            curl -fsS --max-time 10 \
+                "$FRONTEND_URL/api/rag/status" \
+                >/dev/null 2>&1 &&
+            curl -fsS --max-time 5 \
+                "$APP_URL" >/dev/null 2>&1
+            ;;
+    esac
+}
+
+wait_ready() {
+    local name="$1"
+    local timeout="$2"
+    local start="$SECONDS"
+
+    while (( SECONDS - start < timeout )); do
+        if healthy "$name"; then
+            info "$name ready"
+            return 0
+        fi
+
+        if ! owned "$name"; then
+            info "$name exited during startup"
+            tail -n 30 "$LOGS/$name.log" || true
+            return 1
+        fi
+
+        sleep 2
+    done
+
+    info "$name readiness timeout"
+    tail -n 30 "$LOGS/$name.log" || true
+    return 1
+}
+
+launch() {
+    local name="$1"
+    local directory="$2"
+    local pid stamp
+
+    shift 2
+
+    info "Starting $name..."
+
+    (
+        cd "$directory"
+        exec nohup setsid "$@"
+    ) >> "$LOGS/$name.log" 2>&1 < /dev/null 9>&- &
+
+    pid=$!
+
+    stamp="$(identity "$pid")" || return 1
+
+    printf '%s %s\n' "$pid" "$stamp" \
+        > "$RUNTIME/$name.pid"
+}
+
+stop_one() {
+    local name="$1"
+    local pid stamp
+
+    if ! owned "$name"; then
+        rm -f "$RUNTIME/$name.pid"
+        info "$name not managed or already stopped"
+        return 0
+    fi
+
+    read -r pid stamp < "$RUNTIME/$name.pid"
+
+    info "Stopping $name..."
+
+    kill -TERM -- "-$pid" 2>/dev/null ||
+        kill -TERM "$pid" 2>/dev/null || true
+
+    for _ in $(seq 1 30); do
+        if ! owned "$name"; then
+            rm -f "$RUNTIME/$name.pid"
+            info "$name stopped"
+            return 0
+        fi
+
+        sleep 1
+    done
+
+    info "$name did not stop gracefully."
+    info "Inspect $LOGS/$name.log before retrying."
+    return 1
+}
+
+stop_all() {
+    local failed=0
+
+    stop_one frontend || failed=1
+    stop_one backend || failed=1
+    stop_one model || failed=1
+
+    return "$failed"
+}
+
+start_all() {
+    preflight
+
+    if owned model && owned backend && owned frontend &&
+       healthy model && healthy backend && healthy frontend
+    then
+        info "UNICRON is already running."
+        info "$APP_URL"
+        return 0
+    fi
+
+    for name in model backend frontend; do
+        if owned "$name"; then
+            fail "Partial managed runtime detected. Run ./unicron stop first."
+        fi
+    done
+
+    for port in 42516 42517 5176; do
+        if port_busy "$port"; then
+            fail "Port $port is occupied by an unmanaged process."
+        fi
+    done
+
+    info "Building the commercial frontend..."
+    (cd "$ROOT/frontend" && "$ROOT/frontend/node_modules/.bin/vite" build --config vite.commercial.config.mjs) || fail "Commercial frontend build failed"
+
+    if ! launch model "$ROOT" \
+        "$ROOT/.venv312/bin/vllm" serve \
+        "$MODEL_PATH" \
+        --served-model-name unicron-qwen \
+        --host 127.0.0.1 \
+        --port 42516 \
+        --dtype auto \
+        --language-model-only \
+        --max-model-len 16384 \
+        --gpu-memory-utilization 0.85 \
+        --max-num-seqs 1 \
+        --enforce-eager ||
+       ! wait_ready model 300
+    then
+        stop_all || true
+        fail "Model startup failed"
+    fi
+
+    if ! launch backend "$ROOT/backend" \
+        "$ROOT/.venv/bin/python" \
+        -m uvicorn app.universal_rag.api:app \
+        --host 127.0.0.1 \
+        --port 42517 \
+        --workers 1 ||
+       ! wait_ready backend 180
+    then
+        stop_all || true
+        fail "Backend startup failed"
+    fi
+
+    if ! launch frontend "$ROOT/frontend" \
+        "$(command -v node)" \
+        "$ROOT/frontend/server/unicron-production.mjs" ||
+       ! wait_ready frontend 60
+    then
+        stop_all || true
+        fail "Frontend startup failed"
+    fi
+
+    printf '\n'
+    info "All intelligence systems operational."
+    info "Workspace: $APP_URL"
+    info "Logs: $LOGS"
+}
+
+show_status() {
+    printf '\nUNICRON SYSTEM STATUS\n'
+    printf '%s\n' '-----------------------------'
+
+    for name in model backend frontend; do
+        if healthy "$name"; then
+            if owned "$name"; then
+                printf '%-12s ONLINE (managed)\n' "$name"
+            else
+                printf '%-12s ONLINE (unmanaged)\n' "$name"
+            fi
+        elif owned "$name"; then
+            printf '%-12s STARTING / UNHEALTHY\n' "$name"
+        else
+            printf '%-12s OFFLINE\n' "$name"
+        fi
+    done
+
+    printf '\nWorkspace: %s\n' "$APP_URL"
+
+    if command -v nvidia-smi >/dev/null; then
+        printf '\nGPU:\n'
+        nvidia-smi \
+            --query-gpu=name,memory.used,memory.free,temperature.gpu \
+            --format=csv || true
+    fi
+}
+
+case "${1:-help}" in
+    start|stop|restart)
+        exec 9>"$RUNTIME/launcher.lock"
+        flock -n 9 || fail "Another launcher operation is running"
+
+        case "$1" in
+            start) start_all ;;
+            stop) stop_all ;;
+            restart) stop_all && start_all ;;
+        esac
+        ;;
+
+    status)
+        show_status
+        ;;
+
+    open)
+        healthy frontend || fail "Start UNICRON first"
+        if command -v explorer.exe >/dev/null; then
+            if command -v powershell.exe >/dev/null; then
+                powershell.exe -NoProfile -Command "Start-Process '$APP_URL'" || info "$APP_URL"
+            else
+                explorer.exe "$APP_URL" || info "$APP_URL"
+            fi
+        elif command -v xdg-open >/dev/null; then
+            xdg-open "$APP_URL"
+        else
+            info "$APP_URL"
+        fi
+        ;;
+
+    logs)
+        case "${2:-all}" in
+            model|backend|frontend)
+                tail -n 80 "$LOGS/$2.log"
+                ;;
+            all)
+                for name in model backend frontend; do
+                    printf '\n===== %s =====\n' "$name"
+                    tail -n 30 "$LOGS/$name.log" 2>/dev/null || true
+                done
+                ;;
+            *)
+                fail "Unknown log name"
+                ;;
+        esac
+        ;;
+
+    *)
+        printf '%s\n' \
+            "UNICRON — Private Intelligence" \
+            "" \
+            "./unicron start" \
+            "./unicron stop" \
+            "./unicron restart" \
+            "./unicron status" \
+            "./unicron open" \
+            "./unicron logs [model|backend|frontend]"
+        ;;
+esac

@@ -1,0 +1,25 @@
+{
+  "name": "unicron-command-center",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && node scripts/build-worker.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "postprocessing": "^6.39.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-markdown": "^10.1.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "7.3.8"
+  }
+}
